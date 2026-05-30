@@ -1,0 +1,33 @@
+[project]
+name = "industrial-rag-assistant"
+version = "0.1.0"
+description = "Industrial documentation RAG assistant with FastAPI, Qdrant, and evaluation pipeline."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.30.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "ruff>=0.6.0",
+]
+rag = [
+    "qdrant-client>=1.18.0",
+    "sentence-transformers==2.7.0",
+    "transformers==4.41.2",
+    "pypdf>=4.0.0",
+    "requests>=2.32.0",
+    "torch==2.2.2",
+    "numpy==1.26.4",
+    "scipy==1.16.3",
+    "scikit-learn==1.7.1",
+]
+ui = [
+    "streamlit>=1.30.0",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"

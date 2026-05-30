@@ -1,0 +1,14 @@
+.git
+.venv
+.vscode
+__pycache__
+*.pyc
+.pytest_cache
+.ruff_cache
+.cache
+data/raw/*
+data/processed/*
+models/
+artifacts/
+logs/
+*.log
