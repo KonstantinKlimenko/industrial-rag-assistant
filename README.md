@@ -76,7 +76,7 @@ tests/        тесты
 
 ```powershell
 conda activate ml
-cd "D:\Jupiter project\industrial-rag-assistant"
+cd industrial-rag-assistant
 $env:PYTHONPATH = "src"
 python -m uvicorn --app-dir src industrial_rag_assistant.api.main:app --reload
 ```
@@ -87,11 +87,11 @@ Swagger UI:
 http://127.0.0.1:8000/docs
 ```
 
-Если обычный PowerShell не переключает Python на окружение `ml`, можно запускать
-интерпретатор явно:
+Для Linux/macOS переменная окружения задается так:
 
-```powershell
-D:\Anaconda\envs\ml\python.exe -m uvicorn --app-dir src industrial_rag_assistant.api.main:app --reload
+```bash
+export PYTHONPATH=src
+python -m uvicorn --app-dir src industrial_rag_assistant.api.main:app --reload
 ```
 
 ## Streamlit UI
@@ -101,7 +101,7 @@ D:\Anaconda\envs\ml\python.exe -m uvicorn --app-dir src industrial_rag_assistant
 
 ```powershell
 conda activate ml
-cd "D:\Jupiter project\industrial-rag-assistant"
+cd industrial-rag-assistant
 $env:PYTHONPATH = "src"
 streamlit run src/industrial_rag_assistant/ui/app.py
 ```
@@ -169,7 +169,7 @@ Ollama is running
 Проверка установленных моделей:
 
 ```powershell
-& "C:\Users\Konstantin\AppData\Local\Programs\Ollama\ollama.exe" list
+ollama list
 ```
 
 ## Основной API Flow
@@ -299,7 +299,7 @@ PDF качество Top-1 ограничено простой нарезкой 
 
 ```powershell
 conda activate ml
-cd "D:\Jupiter project\industrial-rag-assistant"
+cd industrial-rag-assistant
 $env:PYTHONPATH = "src"
 python -m unittest discover -s tests
 ```
