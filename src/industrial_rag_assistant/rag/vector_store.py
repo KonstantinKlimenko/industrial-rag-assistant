@@ -7,7 +7,7 @@ import hashlib
 from industrial_rag_assistant.core.settings import settings
 from industrial_rag_assistant.rag.retrieval import keyword_overlap_score
 
-VECTOR_SIZE = 384
+VECTOR_SIZE = 1024
 
 
 def get_qdrant_client() -> QdrantClient:

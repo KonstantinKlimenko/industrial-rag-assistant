@@ -46,6 +46,18 @@ class TestChunker(unittest.TestCase):
         self.assertEqual(chunks[1].text, "gamma delta epsilon")
         self.assertFalse(chunks[1].text.startswith("ta "))
 
+    def test_split_text_handles_overlap_larger_than_actual_chunk(self) -> None:
+        chunks = split_text(
+            "alpha beta gamma",
+            source="manual.txt",
+            chunk_size=10,
+            chunk_overlap=9,
+        )
+
+        self.assertEqual(
+            [chunk.text for chunk in chunks],
+            ["alpha", " beta", " gamma"],
+        )
 
 if __name__ == "__main__":
     unittest.main()

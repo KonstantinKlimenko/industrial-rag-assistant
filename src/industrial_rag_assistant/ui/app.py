@@ -33,7 +33,7 @@ with st.sidebar:
     files = sorted(
         path
         for path in RAW_DATA_DIR.iterdir()
-        if path.suffix.lower() in {".txt", ".pdf"}
+        if path.suffix.lower() in {".txt", ".pdf", ".docx"}
     )
 
     selected_file = st.selectbox(

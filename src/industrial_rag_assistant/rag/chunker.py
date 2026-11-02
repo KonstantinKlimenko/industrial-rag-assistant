@@ -55,6 +55,8 @@ def split_text(
             if next_space_index != -1:
                 next_start = next_space_index + 1
 
+        if next_start <= start:
+            next_start = end
         start = next_start
         chunk_index += 1
 

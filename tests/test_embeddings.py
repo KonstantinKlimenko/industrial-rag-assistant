@@ -8,7 +8,7 @@ class TestEmbeddings(unittest.TestCase):
         vector = embed_text("Перед входом нужно надеть защитную каску")
 
         self.assertIsInstance(vector, list)
-        self.assertEqual(len(vector), 384)
+        self.assertEqual(len(vector), 1024)
         self.assertIsInstance(vector[0], float)
 
 
